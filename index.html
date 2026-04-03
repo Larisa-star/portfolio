@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LarisaM Studio — презентации и реклама, которые работают</title>
+  <meta name="description" content="Дизайн презентаций под ключ, редизайн слайдов, шаблоны, мини-приложения, качественное фото и настройка рекламы. Мини-калькулятор эффективности рекламы: CTR, CPC, ROI. LarisaM Studio, Озёрск.">
+  <meta name="keywords" content="презентации, дизайн презентаций, реклама, калькулятор CTR, калькулятор ROI, мини-приложения, лендинги, LarisaM Studio">
+  <meta name="author" content="LarisaM Studio">
+  <meta property="og:title" content="LarisaM Studio — презентации и реклама, которые работают">
+  <meta property="og:description" content="Создаю визуальные истории для бизнеса: презентации, упаковку проектов и рекламу, которая работает.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#0b0f14;
+  --bg-card:rgba(16,22,32,0.85);
+  --text:#e4e6ea;
+  --text-muted:#8a8f9a;
+  --neon-pink:#ff6fd8;
+  --neon-violet:#8b5cf6;
+  --neon-green:#06ffa5;
+  --gradient-main:linear-gradient(135deg,var(--neon-pink),var(--neon-violet));
+  --gradient-alt:linear-gradient(135deg,var(--neon-violet),var(--neon-green));
+  --gradient-full:linear-gradient(135deg,var(--neon-pink),var(--neon-violet),var(--neon-green));
+  --radius:12px;
+  --radius-sm:8px;
+  --shadow-glow:0 0 20px rgba(139,92,246,0.25),0 0 60px rgba(255,111,216,0.1);
+  --font:'Manrope',system-ui,-apple-system,sans-serif;
+  --transition:0.3s ease;
+}
+
+html{scroll-behavior:smooth;font-size:16px}
+
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+a{color:var(--neon-green);text-decoration:none;transition:color var(--transition)}
+a:hover{color:var(--neon-pink)}
+img{max-width:100%;display:block}
+
+.container{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+
+.section-title{
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:800;
+  text-align:center;
+  margin-bottom:0.5em;
+  background:var(--gradient-main);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.section-subtitle{
+  text-align:center;
+  color:var(--text-muted);
+  max-width:600px;
+  margin:0 auto 2.5rem;
+  font-size:1.05rem;
+}
+
+.btn{
+  display:inline-block;
+  font-family:var(--font);
+  font-weight:600;
+  font-size:1rem;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  text-align:center;
+  transition:transform var(--transition),box-shadow var(--transition),filter var(--transition);
+  line-height:1.3;
+}
+.btn--primary{
+  background:var(--gradient-main);
+  color:#fff;
+  padding:14px 36px;
+  box-shadow:0 0 18px rgba(255,111,216,0.35),0 0 40px rgba(139,92,246,0.18);
+}
+.btn--primary:hover{
+  transform:scale(1.04);
+  box-shadow:0 0 28px rgba(255,111,216,0.55),0 0 60px rgba(139,92,246,0.3);
+  filter:brightness(1.1);
+  color:#fff;
+}
+.btn--secondary{
+  background:var(--gradient-alt);
+  color:#fff;
+  padding:14px 36px;
+  box-shadow:0 0 18px rgba(6,255,165,0.25),0 0 40px rgba(139,92,246,0.12);
+}
+.btn--secondary:hover{
+  transform:scale(1.04);
+  box-shadow:0 0 28px rgba(6,255,165,0.45),0 0 60px rgba(139,92,246,0.25);
+  filter:brightness(1.1);
+  color:#fff;
+}
+.btn--outline{
+  background:transparent;
+  color:var(--text-muted);
+  padding:14px 36px;
+  border:1px solid rgba(255,255,255,0.15);
+}
+.btn--outline:hover{
+  border-color:var(--neon-violet);
+  color:var(--text);
+  transform:scale(1.04);
+}
+.btn--small{font-size:0.9rem;padding:10px 24px}
+
+/* ========== NAV ========== */
+.nav{
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  background:rgba(11,15,20,0.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav__logo{font-size:1.3rem;font-weight:800;color:var(--text)}
+.nav__logo span{
+  background:var(--gradient-main);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.nav__logo:hover{color:var(--text)}
+.nav__links{list-style:none;display:flex;gap:28px}
+.nav__links a{color:var(--text-muted);font-size:0.95rem;font-weight:600;transition:color var(--transition)}
+.nav__links a:hover{color:var(--neon-pink)}
+
+.nav__burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav__burger span{display:block;width:26px;height:2px;background:var(--text);border-radius:2px;transition:var(--transition)}
+
+/* ========== HERO ========== */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  padding:120px 0 80px;overflow:hidden;
+}
+.hero__bg-glow{
+  position:absolute;width:600px;height:600px;
+  background:radial-gradient(circle,rgba(139,92,246,0.25) 0%,transparent 70%);
+  top:-100px;right:-150px;pointer-events:none;
+  animation:pulseGlow 6s ease-in-out infinite alternate;
+}
+.hero__bg-glow-2{
+  position:absolute;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(255,111,216,0.15) 0%,transparent 70%);
+  bottom:-150px;left:-100px;pointer-events:none;
+  animation:pulseGlow 8s ease-in-out infinite alternate-reverse;
+}
+@keyframes pulseGlow{
+  0%{opacity:0.6;transform:scale(1)}
+  100%{opacity:1;transform:scale(1.15)}
+}
+.hero__inner{text-align:center;position:relative;z-index:1}
+.hero__title{
+  font-size:clamp(2rem,5.5vw,3.6rem);
+  font-weight:800;line-height:1.2;margin-bottom:0.6em;
+  background:var(--gradient-full);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero__subtitle{
+  font-size:clamp(1rem,2.5vw,1.25rem);
+  color:var(--text-muted);max-width:700px;margin:0 auto 2.2rem;
+}
+.hero__buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* ========== SERVICES ========== */
+.services{padding:100px 0}
+.services__grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:28px;margin-top:2rem;
+}
+.card{
+  background:var(--bg-card);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:var(--radius);
+  padding:36px 28px;
+  display:flex;flex-direction:column;gap:16px;
+  box-shadow:var(--shadow-glow);
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 30px rgba(139,92,246,0.4),0 0 80px rgba(255,111,216,0.15);
+}
+.card__icon svg{width:48px;height:48px}
+.card__title{font-size:1.15rem;font-weight:700}
+.card__text{color:var(--text-muted);font-size:0.95rem;flex:1}
+.card .btn{align-self:flex-start;margin-top:auto}
+
+/* ========== CALCULATOR ========== */
+.calculator{
+  padding:100px 0;
+  background:linear-gradient(180deg,transparent 0%,rgba(139,92,246,0.04) 50%,transparent 100%);
+}
+.calc{
+  max-width:720px;margin:0 auto;
+  background:var(--bg-card);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:var(--radius);
+  padding:40px 32px;
+  box-shadow:var(--shadow-glow);
+}
+.calc__inputs{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:32px;
+}
+.calc__field label{
+  display:block;font-size:0.85rem;font-weight:600;
+  color:var(--text-muted);margin-bottom:6px;
+}
+.calc__field input{
+  width:100%;padding:12px 16px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-sm);
+  color:var(--text);font-family:var(--font);font-size:1rem;
+  transition:border-color var(--transition),box-shadow var(--transition);
+  -moz-appearance:textfield;
+}
+.calc__field input::-webkit-outer-spin-button,
+.calc__field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.calc__field input:focus{
+  outline:none;border-color:var(--neon-violet);
+  box-shadow:0 0 8px rgba(139,92,246,0.3);
+}
+
+.calc__results{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;
+}
+.calc__result{
+  text-align:center;padding:20px 12px;
+  background:rgba(255,255,255,0.03);
+  border-radius:var(--radius-sm);
+  border:1px solid rgba(255,255,255,0.06);
+  transition:border-color var(--transition),box-shadow var(--transition);
+}
+.calc__result-label{
+  display:block;font-size:0.8rem;font-weight:600;
+  color:var(--text-muted);margin-bottom:4px;
+  text-transform:uppercase;letter-spacing:0.08em;
+}
+.calc__result-value{font-size:1.5rem;font-weight:800}
+
+.calc__result--green{border-color:var(--neon-green);box-shadow:0 0 12px rgba(6,255,165,0.2)}
+.calc__result--green .calc__result-value{color:var(--neon-green)}
+.calc__result--yellow{border-color:#f5c542;box-shadow:0 0 12px rgba(245,197,66,0.2)}
+.calc__result--yellow .calc__result-value{color:#f5c542}
+.calc__result--red{border-color:#ff4f6e;box-shadow:0 0 12px rgba(255,79,110,0.2)}
+.calc__result--red .calc__result-value{color:#ff4f6e}
+
+.calc__buttons{display:flex;gap:12px;justify-content:center}
+
+/* ========== PORTFOLIO ========== */
+.portfolio{padding:100px 0}
+.portfolio__grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:28px;margin-top:2rem;
+}
+.portfolio__card{
+  background:var(--bg-card);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-glow);
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.portfolio__card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 30px rgba(139,92,246,0.4),0 0 80px rgba(255,111,216,0.15);
+}
+.portfolio__img{height:200px;position:relative;overflow:hidden}
+.portfolio__img--1{
+  background:linear-gradient(135deg,#1a0030 0%,#3a0060 30%,#ff6fd8 70%,#8b5cf6 100%);
+}
+.portfolio__img--1::after{
+  content:'';position:absolute;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(6,255,165,0.4),transparent 70%);
+  top:10px;right:-40px;
+}
+.portfolio__img--2{
+  background:linear-gradient(160deg,#0b0f14 0%,#1e1040 40%,#8b5cf6 100%);
+}
+.portfolio__img--2::after{
+  content:'';position:absolute;width:120px;height:120px;
+  border:3px solid rgba(255,111,216,0.5);border-radius:50%;
+  top:40px;left:30px;box-shadow:0 0 30px rgba(255,111,216,0.3);
+}
+.portfolio__img--3{
+  background:linear-gradient(135deg,#06ffa5 0%,#0b2a2a 40%,#0b0f14 100%);
+}
+.portfolio__img--3::after{
+  content:'';position:absolute;width:200px;height:200px;
+  background:conic-gradient(from 45deg,rgba(139,92,246,0.4),rgba(255,111,216,0.3),transparent);
+  border-radius:50%;bottom:-60px;right:-40px;
+}
+.portfolio__img--4{
+  background:linear-gradient(180deg,#1e0040 0%,#0b0f14 60%);
+  background-image:
+    radial-gradient(circle at 20% 50%,rgba(255,111,216,0.35) 0%,transparent 50%),
+    radial-gradient(circle at 80% 30%,rgba(6,255,165,0.25) 0%,transparent 50%),
+    linear-gradient(180deg,#1e0040 0%,#0b0f14 60%);
+}
+.portfolio__img--5{
+  background:linear-gradient(135deg,#0b0f14 0%,#160828 50%,#8b5cf6 100%);
+}
+.portfolio__img--5::before{
+  content:'';position:absolute;width:100%;height:100%;
+  background:repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(255,111,216,0.06) 30px,rgba(255,111,216,0.06) 32px);
+}
+.portfolio__img--5::after{
+  content:'';position:absolute;width:80px;height:80px;
+  background:var(--neon-green);opacity:0.15;
+  border-radius:16px;transform:rotate(45deg);
+  bottom:20px;left:50%;margin-left:-40px;
+}
+.portfolio__img--6{
+  background:linear-gradient(135deg,#06ffa5,#8b5cf6,#ff6fd8);opacity:0.85;
+}
+.portfolio__img--6::after{
+  content:'';position:absolute;inset:16px;
+  border:2px solid rgba(255,255,255,0.15);border-radius:var(--radius-sm);
+}
+.portfolio__name{padding:20px 24px 4px;font-size:1.1rem;font-weight:700}
+.portfolio__desc{padding:0 24px 24px;color:var(--text-muted);font-size:0.92rem}
+
+/* ========== ABOUT ========== */
+.about{
+  padding:100px 0;
+  background:linear-gradient(180deg,transparent 0%,rgba(255,111,216,0.03) 50%,transparent 100%);
+}
+.about__content{display:flex;gap:48px;align-items:center;margin-top:2rem}
+.about__photo{
+  flex-shrink:0;width:220px;height:220px;border-radius:50%;
+  background:var(--gradient-full);opacity:0.8;
+  box-shadow:0 0 40px rgba(139,92,246,0.3);position:relative;
+}
+.about__photo::after{
+  content:'LM';position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;font-weight:800;
+  color:rgba(255,255,255,0.85);letter-spacing:0.05em;
+}
+.about__text p{margin-bottom:1em;font-size:1.05rem}
+.about__text p:last-child{margin-bottom:0}
+.about__text strong{color:var(--neon-green)}
+
+/* ========== CONTACT ========== */
+.contact{padding:100px 0}
+.contact__form-wrap{
+  max-width:560px;margin:2rem auto 0;
+}
+.contact__block{
+  background:var(--bg-card);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:var(--radius);padding:36px 28px;
+  box-shadow:var(--shadow-glow);
+}
+.contact__block-title{font-size:1.15rem;font-weight:700;margin-bottom:20px}
+
+.form__field{margin-bottom:18px}
+.form__field label{
+  display:block;font-size:0.85rem;font-weight:600;
+  color:var(--text-muted);margin-bottom:6px;
+}
+.form__field input,
+.form__field textarea{
+  width:100%;padding:12px 16px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-sm);
+  color:var(--text);font-family:var(--font);font-size:1rem;
+  resize:vertical;
+  transition:border-color var(--transition),box-shadow var(--transition);
+}
+.form__field input:focus,
+.form__field textarea:focus{
+  outline:none;border-color:var(--neon-violet);
+  box-shadow:0 0 8px rgba(139,92,246,0.3);
+}
+.form__field input.error,
+.form__field textarea.error{
+  border-color:#ff4f6e;box-shadow:0 0 8px rgba(255,79,110,0.3);
+}
+.form__status{margin-top:12px;font-size:0.9rem;min-height:1.4em}
+.form__status--ok{color:var(--neon-green)}
+.form__status--fail{color:#ff4f6e}
+
+.contact__info{text-align:center;margin-top:2.5rem;color:var(--text-muted);font-size:1rem}
+.contact__info p{margin-bottom:0.3em}
+
+/* ========== FOOTER ========== */
+.footer{padding:40px 0;border-top:1px solid rgba(255,255,255,0.06)}
+.footer__inner{text-align:center}
+.footer__copy{font-size:0.85rem;color:var(--text-muted);margin-bottom:12px}
+.footer__copy a{color:var(--text-muted)}
+.footer__copy a:hover{color:var(--neon-green)}
+.footer__links{list-style:none;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.footer__links a{font-size:0.82rem;color:var(--text-muted)}
+.footer__links a:hover{color:var(--neon-pink)}
+
+/* ========== COOKIE BANNER ========== */
+.cookie-banner{
+  position:fixed;bottom:0;left:0;width:100%;
+  background:rgba(16,22,32,0.97);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:16px 20px;
+  display:flex;align-items:center;justify-content:center;gap:20px;
+  z-index:200;
+  transform:translateY(100%);transition:transform 0.4s ease;
+}
+.cookie-banner.visible{transform:translateY(0)}
+.cookie-banner p{font-size:0.88rem;color:var(--text-muted);max-width:600px}
+
+/* ========== REVEAL ========== */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:768px){
+  .nav__links{
+    position:fixed;top:64px;left:0;width:100%;
+    background:rgba(11,15,20,0.97);
+    flex-direction:column;align-items:center;gap:0;
+    padding:20px 0;
+    transform:translateY(-120%);transition:transform 0.35s ease;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .nav__links.open{transform:translateY(0)}
+  .nav__links li{padding:12px 0}
+  .nav__burger{display:flex}
+  .hero{padding:100px 0 60px}
+  .hero__buttons{flex-direction:column;align-items:center}
+  .calc__inputs{grid-template-columns:1fr}
+  .calc__results{grid-template-columns:1fr}
+  .about__content{flex-direction:column;text-align:center}
+  .cookie-banner{flex-direction:column;text-align:center;gap:12px}
+  .portfolio__grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .container{padding:0 16px}
+  .hero__title{font-size:1.6rem}
+  .hero__subtitle{font-size:0.95rem}
+  .section-title{font-size:1.5rem}
+  .calc{padding:28px 20px}
+  .about__photo{width:160px;height:160px}
+  .about__photo::after{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+
+  <!-- ===== NAV — ПРАВКА 1: убраны строчки про услуги, только логотип ===== -->
+  <nav class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#hero" class="nav__logo">Larisa<span>M</span></a>
+      <button class="nav__burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#calculator">Калькулятор</a></li>
+        <li><a href="#portfolio">Портфолио</a></li>
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero__bg-glow"></div>
+    <div class="hero__bg-glow-2"></div>
+    <div class="container hero__inner">
+      <h1 class="hero__title reveal">Дизайн и&nbsp;презентации, которые помогают продавать</h1>
+      <p class="hero__subtitle reveal">Создаю презентации, лендинги‑визитки, визуальные материалы и&nbsp;услуги по&nbsp;рекламе: от&nbsp;структуры и&nbsp;дизайна до&nbsp;понятных цифр CTR, CPC и&nbsp;ROI. Помогаю показать ваш проект ясно и&nbsp;в&nbsp;выгодном свете.</p>
+      <div class="hero__buttons reveal">
+        <a href="#contact" class="btn btn--primary">Заказать презентацию</a>
+        <a href="#calculator" class="btn btn--secondary" id="heroCalcBtn">Посчитать эффективность рекламы</a>
+        <a href="#contact" class="btn btn--secondary">Заказать мини‑приложение</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2 class="section-title reveal">Услуги</h2>
+      <div class="services__grid">
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="24" rx="3" stroke="url(#sg1)" stroke-width="2"/><path d="M6 16h36" stroke="url(#sg1)" stroke-width="2"/><circle cx="24" cy="38" r="2" fill="url(#sg1)"/><defs><linearGradient id="sg1" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#ff6fd8"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+          </div>
+          <h3 class="card__title">Разработка презентации «под&nbsp;ключ»</h3>
+          <p class="card__text">Презентация с&nbsp;нуля: продуманная структура, убедительные тексты и&nbsp;стильный дизайн, который работает на&nbsp;вашу задачу.</p>
+          <a href="#contact" class="btn btn--small btn--primary">Оставить заявку</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M30 8L18 40" stroke="url(#sg2)" stroke-width="2" stroke-linecap="round"/><path d="M10 18l-6 6 6 6" stroke="url(#sg2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 18l6 6-6 6" stroke="url(#sg2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="sg2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#06ffa5"/></linearGradient></defs></svg>
+          </div>
+          <h3 class="card__title">Редизайн презентации</h3>
+          <p class="card__text">Улучшаю существующие слайды: выстраиваю структуру, обновляю визуал и&nbsp;повышаю читабельность — презентация начинает убеждать.</p>
+          <a href="#contact" class="btn btn--small btn--primary">Оставить заявку</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="6" width="14" height="18" rx="2" stroke="url(#sg3)" stroke-width="2"/><rect x="26" y="6" width="14" height="18" rx="2" stroke="url(#sg3)" stroke-width="2"/><rect x="8" y="28" width="14" height="14" rx="2" stroke="url(#sg3)" stroke-width="2"/><rect x="26" y="28" width="14" height="14" rx="2" stroke="url(#sg3)" stroke-width="2"/><defs><linearGradient id="sg3" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#06ffa5"/><stop offset="1" stop-color="#ff6fd8"/></linearGradient></defs></svg>
+          </div>
+          <h3 class="card__title">Шаблоны презентаций</h3>
+          <p class="card__text">Готовые фирменные макеты для команды, курсов и&nbsp;вебинаров — заполняйте содержимое и&nbsp;получайте профессиональный результат.</p>
+          <a href="#contact" class="btn btn--small btn--primary">Оставить заявку</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 4v16l12 8" stroke="url(#sg4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="20" stroke="url(#sg4)" stroke-width="2"/><defs><linearGradient id="sg4" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#ff6fd8"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06ffa5"/></linearGradient></defs></svg>
+          </div>
+          <h3 class="card__title">Реклама и&nbsp;аналитика</h3>
+          <p class="card__text">Настройка рекламных кампаний, подбор запросов, понятные отчёты в&nbsp;цифрах: CTR, стоимость клика, окупаемость (ROI).</p>
+          <a href="#contact" class="btn btn--small btn--primary">Оставить заявку</a>
+        </article>
+
+        <!-- ПРАВКА 2: карточка Мини-приложения — убрана лишняя кнопка, оставлена только «Оставить заявку» -->
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="6" width="36" height="36" rx="4" stroke="url(#sg5)" stroke-width="2"/>
+              <path d="M6 16h36" stroke="url(#sg5)" stroke-width="2"/>
+              <rect x="12" y="22" width="10" height="14" rx="2" stroke="url(#sg5)" stroke-width="1.5"/>
+              <line x1="26" y1="24" x2="36" y2="24" stroke="url(#sg5)" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="26" y1="29" x2="36" y2="29" stroke="url(#sg5)" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="26" y1="34" x2="32" y2="34" stroke="url(#sg5)" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="12" cy="11" r="2" fill="url(#sg5)"/>
+              <circle cx="18" cy="11" r="2" fill="url(#sg5)"/>
+              <circle cx="24" cy="11" r="2" fill="url(#sg5)"/>
+              <defs><linearGradient id="sg5" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#06ffa5"/></linearGradient></defs>
+            </svg>
+          </div>
+          <h3 class="card__title">Мини‑приложения для сайтов и&nbsp;жизни</h3>
+          <p class="card__text">Делаю простые мини‑приложения и&nbsp;калькуляторы, которые можно встроить в&nbsp;сайт и&nbsp;использовать в&nbsp;повседневной жизни: для подсчётов, планирования и&nbsp;небольших задач. Лёгкие интерактивные инструменты, которые помогают навести порядок в&nbsp;цифрах и&nbsp;делах.</p>
+          <a href="#contact" class="btn btn--small btn--primary">Оставить заявку</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="10" width="40" height="28" rx="4" stroke="url(#sg6)" stroke-width="2"/>
+              <circle cx="24" cy="24" r="8" stroke="url(#sg6)" stroke-width="2"/>
+              <circle cx="24" cy="24" r="3" fill="url(#sg6)"/>
+              <circle cx="36" cy="16" r="2" fill="url(#sg6)"/>
+              <path d="M14 14h6" stroke="url(#sg6)" stroke-width="1.5" stroke-linecap="round"/>
+              <defs><linearGradient id="sg6" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#ff6fd8"/><stop offset="1" stop-color="#06ffa5"/></linearGradient></defs>
+            </svg>
+          </div>
+          <h3 class="card__title">Качественное фото в&nbsp;стоковом стиле</h3>
+          <p class="card__text">Подбираю и&nbsp;создаю качественные фото в&nbsp;стоковом стиле для сайтов, презентаций и&nbsp;соцсетей. Материалы выглядят единообразно и&nbsp;аккуратно, без случайных картинок из&nbsp;разных источников.</p>
+          <a href="#contact" class="btn btn--small btn--primary">Оставить заявку</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CALCULATOR — без изменений ===== -->
+  <section class="calculator" id="calculator">
+    <div class="container">
+      <h2 class="section-title reveal">Понять рекламу в&nbsp;трёх цифрах</h2>
+      <p class="section-subtitle reveal">Введите показы, клики, расходы и&nbsp;доход — калькулятор покажет CTR, стоимость клика и&nbsp;окупаемость кампании.</p>
+
+      <div class="calc reveal">
+        <div class="calc__inputs">
+          <div class="calc__field">
+            <label for="impressions">Показы</label>
+            <input type="number" id="impressions" min="0" placeholder="10 000">
+          </div>
+          <div class="calc__field">
+            <label for="clicks">Клики</label>
+            <input type="number" id="clicks" min="0" placeholder="350">
+          </div>
+          <div class="calc__field">
+            <label for="cost">Расходы, ₽</label>
+            <input type="number" id="cost" min="0" step="0.01" placeholder="15 000">
+          </div>
+          <div class="calc__field">
+            <label for="revenue">Доход, ₽</label>
+            <input type="number" id="revenue" min="0" step="0.01" placeholder="45 000">
+          </div>
+        </div>
+
+        <div class="calc__results">
+          <div class="calc__result" id="resCTR">
+            <span class="calc__result-label">CTR</span>
+            <span class="calc__result-value" id="valCTR">— %</span>
+          </div>
+          <div class="calc__result" id="resCPC">
+            <span class="calc__result-label">CPC</span>
+            <span class="calc__result-value" id="valCPC">— ₽</span>
+          </div>
+          <div class="calc__result" id="resROI">
+            <span class="calc__result-label">ROI</span>
+            <span class="calc__result-value" id="valROI">— %</span>
+          </div>
+        </div>
+
+        <div class="calc__buttons">
+          <button class="btn btn--secondary btn--small" id="calcExample">Пример</button>
+          <button class="btn btn--outline btn--small" id="calcClear">Очистить</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO — без изменений ===== -->
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <h2 class="section-title reveal">Портфолио</h2>
+      <div class="portfolio__grid">
+
+        <article class="portfolio__card reveal">
+          <div class="portfolio__img portfolio__img--1" role="img" aria-label="Питч-дек для стартапа — абстрактная визуализация"></div>
+          <h3 class="portfolio__name">Питч‑дек для стартапа</h3>
+          <p class="portfolio__desc">Структурированная презентация для инвесторов: проблема, решение, рынок, финмодель — 18&nbsp;слайдов.</p>
+        </article>
+
+        <article class="portfolio__card reveal">
+          <div class="portfolio__img portfolio__img--2" role="img" aria-label="Коммерческое предложение — абстрактная визуализация"></div>
+          <h3 class="portfolio__name">Коммерческое предложение</h3>
+          <p class="portfolio__desc">Продающий КП для B2B‑сервиса: выгоды, кейсы, тарифы и&nbsp;призыв к&nbsp;действию на&nbsp;12&nbsp;слайдах.</p>
+        </article>
+
+        <article class="portfolio__card reveal">
+          <div class="portfolio__img portfolio__img--3" role="img" aria-label="Рекламная кампания — абстрактная визуализация"></div>
+          <h3 class="portfolio__name">Рекламная кампания</h3>
+          <p class="portfolio__desc">Настройка Яндекс.Директ для онлайн‑школы: снижение CPC на&nbsp;40&nbsp;%, рост CTR до&nbsp;4,8&nbsp;%.</p>
+        </article>
+
+        <article class="portfolio__card reveal">
+          <div class="portfolio__img portfolio__img--4" role="img" aria-label="Шаблон для вебинаров — абстрактная визуализация"></div>
+          <h3 class="portfolio__name">Шаблон для вебинаров</h3>
+          <p class="portfolio__desc">Фирменный набор из&nbsp;24&nbsp;слайдов для еженедельных эфиров образовательной платформы.</p>
+        </article>
+
+        <article class="portfolio__card reveal">
+          <div class="portfolio__img portfolio__img--5" role="img" aria-label="Упаковка digital-проекта — абстрактная визуализация"></div>
+          <h3 class="portfolio__name">Упаковка digital‑проекта</h3>
+          <p class="portfolio__desc">Визуальная упаковка SaaS‑продукта: лендинг‑презентация, иконки, схемы процессов.</p>
+        </article>
+
+        <article class="portfolio__card reveal">
+          <div class="portfolio__img portfolio__img--6" role="img" aria-label="Отчёт для клиента — абстрактная визуализация"></div>
+          <h3 class="portfolio__name">Отчёт для клиента</h3>
+          <p class="portfolio__desc">Ежемесячный аналитический отчёт: дашборды, графики ROI, рекомендации — всё понятно без&nbsp;пояснений.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title reveal">Обо мне</h2>
+      <div class="about__content reveal">
+        <div class="about__photo" role="img" aria-label="LarisaM Studio — фирменный логотип"></div>
+        <div class="about__text">
+          <p>Я&nbsp;Лариса, дизайнер и&nbsp;автор LarisaM Studio. Это мой личный сайт с&nbsp;демонстрацией услуг: презентации, лендинги‑визитки, визуальные материалы, мини‑приложения и&nbsp;сопровождение рекламы.</p>
+          <p>Проходила профильные обучения и&nbsp;курсы по&nbsp;дизайну, презентациям и&nbsp;рекламе, имею подтверждающие сертификаты. Работаю с&nbsp;проектами малого бизнеса, совмещая <strong>структуру, визуал и&nbsp;работу с&nbsp;цифрами</strong>. Более 3‑х лет использую новые технологии и&nbsp;инструменты, чтобы проекты выглядели современно и&nbsp;давали понятный результат.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT — ПРАВКА 3: убрана карточка Яндекс.Диск, осталась только форма заявки ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title reveal">Свяжитесь со&nbsp;мной</h2>
+
+      <div class="contact__form-wrap">
+        <div class="contact__block reveal">
+          <h3 class="contact__block-title">Оставить заявку</h3>
+          <form class="form" id="contactForm" novalidate>
+            <div class="form__field">
+              <label for="cfName">Имя</label>
+              <input type="text" id="cfName" name="name" required placeholder="Как к вам обращаться?">
+            </div>
+            <div class="form__field">
+              <label for="cfEmail">E‑mail</label>
+              <input type="email" id="cfEmail" name="email" required placeholder="you@example.com">
+            </div>
+            <div class="form__field">
+              <label for="cfMessage">Сообщение</label>
+              <textarea id="cfMessage" name="message" rows="4" placeholder="Расскажите о вашей задаче"></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary">Отправить заявку</button>
+            <p class="form__status" id="contactStatus"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="contact__info reveal">
+        <p>E‑mail: <a href="mailto:semiramida7@bk.ru">semiramida7@bk.ru</a></p>
+        <p>Город: Озёрск, Челябинская область</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">&copy; 2026 LarisaM Studio. Все права защищены. | <a href="mailto:semiramida7@bk.ru">semiramida7@bk.ru</a> | Озёрск</p>
+      <ul class="footer__links">
+        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+        <li><a href="terms.html">Пользовательское соглашение</a></li>
+        <li><a href="cookies.html">Политика cookies</a></li>
+        <li><a href="consent.html">Согласие на обработку ПДн</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Cookie-баннер -->
+  <div class="cookie-banner" id="cookieBanner">
+    <p>Мы используем cookies для улучшения работы сайта. Продолжая пользоваться сайтом, вы&nbsp;соглашаетесь с&nbsp;<a href="cookies.html">политикой cookies</a>.</p>
+    <button class="btn btn--small btn--primary" id="cookieAccept">Принять</button>
+  </div>
+
+
+<script>
+(function(){
+  'use strict';
+
+  var $=function(s,c){return(c||document).querySelector(s)};
+  var $$=function(s,c){return(c||document).querySelectorAll(s)};
+
+  /* ---------- Mobile Nav ---------- */
+  var burger=$('#burger');
+  var navLinks=$('#navLinks');
+  if(burger&&navLinks){
+    burger.addEventListener('click',function(){
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){navLinks.classList.remove('open')});
+    });
+  }
+
+  /* ---------- Scroll Reveal ---------- */
+  var reveals=$$('.reveal');
+  if(reveals.length){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.12});
+    reveals.forEach(function(el){io.observe(el)});
+  }
+
+  /* ---------- CALCULATOR ---------- */
+  var impEl=$('#impressions');
+  var clkEl=$('#clicks');
+  var cstEl=$('#cost');
+  var revEl=$('#revenue');
+  var valCTR=$('#valCTR');
+  var valCPC=$('#valCPC');
+  var valROI=$('#valROI');
+  var resCTR=$('#resCTR');
+  var resCPC=$('#resCPC');
+  var resROI=$('#resROI');
+
+  function resetC(el){
+    el.classList.remove('calc__result--green','calc__result--yellow','calc__result--red');
+  }
+  function colorize(el,v,gMin,yMin){
+    resetC(el);
+    if(v>=gMin) el.classList.add('calc__result--green');
+    else if(v>=yMin) el.classList.add('calc__result--yellow');
+    else el.classList.add('calc__result--red');
+  }
+
+  function calculate(){
+    var imp=parseFloat(impEl.value)||0;
+    var clk=parseFloat(clkEl.value)||0;
+    var cst=parseFloat(cstEl.value)||0;
+    var rev=parseFloat(revEl.value)||0;
+
+    if(imp>0&&clk>=0){
+      var ctr=(clk/imp)*100;
+      valCTR.textContent=ctr.toFixed(2)+' %';
+      colorize(resCTR,ctr,3,1);
+    }else{valCTR.textContent='— %';resetC(resCTR)}
+
+    if(clk>0&&cst>=0){
+      var cpc=cst/clk;
+      valCPC.textContent=cpc.toFixed(2)+' ₽';
+      resetC(resCPC);
+    }else{valCPC.textContent='— ₽';resetC(resCPC)}
+
+    if(cst>0){
+      var roi=((rev-cst)/cst)*100;
+      valROI.textContent=roi.toFixed(1)+' %';
+      colorize(resROI,roi,100,0);
+    }else{valROI.textContent='— %';resetC(resROI)}
+  }
+
+  [impEl,clkEl,cstEl,revEl].forEach(function(el){
+    if(el) el.addEventListener('input',calculate);
+  });
+
+  var exBtn=$('#calcExample');
+  if(exBtn){
+    exBtn.addEventListener('click',function(){
+      impEl.value=10000;clkEl.value=350;cstEl.value=15000;revEl.value=45000;
+      calculate();
+    });
+  }
+
+  var clrBtn=$('#calcClear');
+  if(clrBtn){
+    clrBtn.addEventListener('click',function(){
+      [impEl,clkEl,cstEl,revEl].forEach(function(el){if(el)el.value=''});
+      valCTR.textContent='— %';valCPC.textContent='— ₽';valROI.textContent='— %';
+      [resCTR,resCPC,resROI].forEach(resetC);
+    });
+  }
+
+  /* ---------- FORMS ---------- */
+  function isValidEmail(s){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)}
+
+  var ENDPOINT='https://formsubmit.co/ajax/semiramida7@bk.ru';
+
+  var cForm=$('#contactForm');
+  var cStatus=$('#contactStatus');
+  if(cForm){
+    cForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      cStatus.textContent='';cStatus.className='form__status';
+      var nm=$('#cfName'),em=$('#cfEmail'),msg=$('#cfMessage');
+      nm.classList.remove('error');em.classList.remove('error');
+      var err=false;
+      if(!nm.value.trim()){nm.classList.add('error');err=true}
+      if(!isValidEmail(em.value.trim())){em.classList.add('error');err=true}
+      if(err){
+        cStatus.textContent='Пожалуйста, проверьте имя и e-mail.';
+        cStatus.classList.add('form__status--fail');return;
+      }
+      fetch(ENDPOINT,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({
+          name:nm.value.trim(),
+          email:em.value.trim(),
+          message:msg.value.trim(),
+          _subject:'Заявка с сайта LarisaM Studio',
+          _template:'table'
+        })
+      }).then(function(r){
+        if(r.ok){
+          cStatus.textContent='Спасибо! Я скоро отвечу.';
+          cStatus.classList.add('form__status--ok');
+          cForm.reset();
+        }else{throw new Error('fail')}
+      }).catch(function(){
+        cStatus.textContent='Ошибка отправки. Напишите на semiramida7@bk.ru';
+        cStatus.classList.add('form__status--fail');
+      });
+    });
+  }
+
+  /* ---------- Cookie Banner ---------- */
+  var cBanner=$('#cookieBanner');
+  var cAccept=$('#cookieAccept');
+  if(cBanner&&cAccept){
+    if(!localStorage.getItem('lm_cookies_accepted')){
+      setTimeout(function(){cBanner.classList.add('visible')},1200);
+    }
+    cAccept.addEventListener('click',function(){
+      localStorage.setItem('lm_cookies_accepted','1');
+      cBanner.classList.remove('visible');
+    });
+  }
+
+})();
+</script>
+
+</body>
+</html>
